@@ -255,4 +255,8 @@ USER ${USERNAME}
 WORKDIR /workspaces/workspace
 
 EXPOSE 8080 3000
+# The upstream entrypoint tries to "su -l mosgarage" and ignores the command
+# when the image runs as another user. The devcontainer/CLI owns startup, so
+# clear it and keep a long-running default process.
+ENTRYPOINT []
 CMD ["sleep", "infinity"]
