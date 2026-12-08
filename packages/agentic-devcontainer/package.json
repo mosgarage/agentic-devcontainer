@@ -1,0 +1,41 @@
+{
+  "name": "@mosgarage/agentic-devcontainer",
+  "version": "0.1.0",
+  "description": "Deployable agentic coding workspace: a VS Code devcontainer with .NET 10, Node, Python, Rust, PostgreSQL 18 + pgvector, Valkey, code-server and AI coding CLIs.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agentic-devcontainer": "bin/cli.js"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "devcontainer",
+    "agentic",
+    "dotnet",
+    "codespaces",
+    "postgres",
+    "pgvector",
+    "claude-code",
+    "codex",
+    "dev-environment"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosgarage/agentic-devcontainer.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "smoke": "node bin/cli.js doctor"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "Mosgarage Agentic DevEx",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/workspace",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "vscode",
+  // The workspace image already ships .NET 10, Node 22, Python 3, Docker CLI
+  // and code-server, so only the stacks the image does not own are added as
+  // features. Keeps container creation fast and avoids duplicate toolchains.
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2.7.2": {
+      "username": "vscode",
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "upgradePackages": false
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "version": "latest",
+      "installBicep": true
+    },
+    "ghcr.io/devcontainers/features/aws-cli:1.2.0": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/rust:1.6.1": {
+      "version": "latest",
+      "profile": "default",
+      "components": "rustfmt,clippy,rust-src"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "version": "latest",
+      "moby": false,
+      "dockerDashComposeVersion": "v2",
+      "installDockerBuildx": true
+    }
+  },
+  "forwardPorts": [8000, 3000, 5432, 6379, 8080],
+  "portsAttributes": {
+    "8000": {
+      "label": "code-server (web IDE)",
+      "onAutoForward": "notify",
+      "requireLocalPort": true,
+      "elevateIfNeeded": true
+    },
+    "3000": {
+      "label": "App / ASP.NET Core",
+      "onAutoForward": "notify",
+      "requireLocalPort": false
+    },
+    "8080": {
+      "label": "Adminer",
+      "onAutoForward": "notify",
+      "requireLocalPort": false
+    },
+    "5432": {
+      "label": "PostgreSQL 18 + pgvector",
+      "onAutoForward": "silent",
+      "requireLocalPort": false
+    },
+    "6379": {
+      "label": "Valkey 9",
+      "onAutoForward": "silent",
+      "requireLocalPort": false
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "silent"
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "postCreateCommand": "bash .devcontainer/scripts/post-create.sh",
+  "postStartCommand": "bash .devcontainer/scripts/start-code-server.sh",
+  "containerEnv": {
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_ROOT": "/usr/share/dotnet"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.vscode-dotnet-runtime",
+        "ms-python.python",
+        "ms-vscode.PowerShell",
+        "rust-lang.rust-analyzer",
+        "vadimcn.vscode-lldb",
+        "tamasfe.even-better-toml",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "biomejs.biome",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode-remote.remote-containers",
+        "eamodio.gitlens",
+        "usernamehw.errorlens",
+        "Gruntfuggly.todo-tree",
+        "EditorConfig.EditorConfig",
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "saoudrizwan.claude-dev",
+        "Continue.continue"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "/usr/bin/bash",
+            "args": ["-l"]
+          }
+        },
+        "terminal.integrated.automationProfile.linux": {
+          "path": "/bin/bash"
+        },
+        "editor.formatOnSave": true,
+        "dotnet.server.useOmnisharp": false,
+        "dotnet.defaultSolution": "disable",
+        "git.enableCommitSigning": false,
+        "remote.autoForwardPorts": true,
+        "remote.restoreForwardedPorts": true
+      }
+    }
+  }
+}
